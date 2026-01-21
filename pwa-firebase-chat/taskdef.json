@@ -1,0 +1,71 @@
+
+{
+    "containerDefinitions": [
+        {
+            "name": "pwa-react",
+            "image": "686878367233.dkr.ecr.us-west-2.amazonaws.com/pwa-poc-react:IMAGE_TAG",
+            "cpu": 0,
+            "portMappings": [
+                {
+                    "appProtocol": "http",
+                    "containerPort": 3000,
+                    "hostPort": 0,
+                    "name": "pwa-react-3000-tcp",
+                    "protocol": "tcp"
+                }
+            ],
+            "essential": true,
+            "environment": [     
+                {
+                    "name": "NEXT_PUBLIC_VAPID_PUBLIC_KEY",
+                    "value": "BAS70bKT6H3FyxSJm-X2WqWfrpW0firByMF6Rw2iX81CxR61lkzrd5fDh93k8BHM9haheEss44NYOvOeyP3r7gU"
+                    },
+                    {
+                    "name": "VAPID_PRIVATE_KEY",
+                    "value": "up7z9HOSbmMyIbxbcMQ9lQPIHDzHo15qFXjYYZtvPS4"
+                    }
+            ],
+            "environmentFiles": [],
+            "mountPoints": [],
+            "volumesFrom": [],
+            "ulimits": [],
+            "logConfiguration": {
+                "logDriver": "awslogs",
+                "options": {
+                    "awslogs-group": "/ecs/pwa-poc-react",
+                    "mode": "non-blocking",
+                    "awslogs-create-group": "true",
+                    "max-buffer-size": "25m",
+                    "awslogs-region": "us-west-2",
+                    "awslogs-stream-prefix": "ecs"
+                },
+                "secretOptions": []
+            },
+
+            "systemControls": []
+        }
+    ],
+    "family": "pwa-poc-react",
+    "executionRoleArn": "arn:aws:iam::686878367233:role/ec2task_role_for_ecs",
+    "memory": "870",
+    "networkMode": "bridge",
+    "volumes": [],
+    "placementConstraints": [],
+    "requiresCompatibilities": [
+        "EC2"
+    ],
+    "runtimePlatform": {
+        "cpuArchitecture": "X86_64",
+        "operatingSystemFamily": "LINUX"
+    },
+    "tags": [
+        {
+            "key": "Env",
+            "value": "production"
+        },
+        {
+            "key": "Application",
+            "value": "pwa-poc"
+        }
+    ]
+}

@@ -1,0 +1,27 @@
+@use "@/styles/utils" as *;
+
+.logoutBtn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  @include flex;
+  align-items: center;
+  justify-content: center;
+  color: #ee2d4c;
+  transition: all 0.2s;
+  @include border-radius(50%);
+  flex-shrink: 0;
+
+  &:hover {
+    background-color: rgba(238, 45, 76, 0.1);
+  }
+
+  &:active {
+    transform: scale(0.9);
+  }
+
+  svg {
+    display: block;
+  }
+}

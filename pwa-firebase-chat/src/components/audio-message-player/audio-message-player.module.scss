@@ -1,0 +1,175 @@
+.audioPlayer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 0;
+  border-radius: 8px;
+  width: 100%;
+  
+  &.user {
+    background-color: transparent;
+  }
+  
+  &.bot {
+    background-color: transparent;
+  }
+}
+
+.playButton {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+  padding: 0;
+  position: relative;
+
+  .user & {
+    background-color: #128C7E;
+    color: #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+
+    &:hover {
+      background-color: #0F7A6E;
+    }
+
+    &:active {
+      background-color: #0D6A5E;
+    }
+  }
+
+  .bot & {
+    background-color: rgba(255, 255, 255, 0.25);
+    color: #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.35);
+    }
+
+    &:active {
+      background-color: rgba(255, 255, 255, 0.3);
+    }
+  }
+
+  &:active {
+    transform: scale(0.96);
+  }
+
+  svg {
+    width: 22px;
+    height: 22px;
+    margin-left: 2px;
+  }
+}
+
+.audioInfo {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding-right: 4px;
+}
+
+.waveformContainer {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  height: 32px;
+  position: relative;
+  min-width: 0;
+}
+
+.waveform {
+  display: flex;
+  align-items: center;
+  gap: 3.5px;
+  height: 100%;
+  width: 100%;
+}
+
+.waveformBar {
+  flex: 1;
+  min-width: 2.5px;
+  max-width: 3px;
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: 2px;
+  transition: background-color 0.2s ease;
+
+  .user & {
+    background-color: rgba(0, 0, 0, 0.2);
+  }
+
+  .bot & {
+    background-color: rgba(255, 255, 255, 0.45);
+  }
+
+  &.played {
+    .user & {
+      background-color: #0C7A64;
+    }
+
+    .bot & {
+      background-color: rgba(255, 255, 255, 0.95);
+    }
+  }
+
+  &:nth-child(1) { height: 35%; }
+  &:nth-child(2) { height: 55%; }
+  &:nth-child(3) { height: 28%; }
+  &:nth-child(4) { height: 75%; }
+  &:nth-child(5) { height: 45%; }
+  &:nth-child(6) { height: 90%; }
+  &:nth-child(7) { height: 60%; }
+  &:nth-child(8) { height: 38%; }
+  &:nth-child(9) { height: 70%; }
+  &:nth-child(10) { height: 50%; }
+  &:nth-child(11) { height: 80%; }
+  &:nth-child(12) { height: 55%; }
+  &:nth-child(13) { height: 65%; }
+  &:nth-child(14) { height: 42%; }
+  &:nth-child(15) { height: 58%; }
+  &:nth-child(16) { height: 38%; }
+  &:nth-child(17) { height: 75%; }
+  &:nth-child(18) { height: 48%; }
+  &:nth-child(19) { height: 85%; }
+  &:nth-child(20) { height: 52%; }
+  &:nth-child(21) { height: 45%; }
+  &:nth-child(22) { height: 68%; }
+  &:nth-child(23) { height: 40%; }
+  &:nth-child(24) { height: 60%; }
+  &:nth-child(25) { height: 48%; }
+}
+
+.progressBar {
+  display: none;
+}
+
+.progressFill {
+  display: none;
+}
+
+.duration {
+  font-size: 13px;
+  font-weight: 400;
+  min-width: 38px;
+  text-align: right;
+  flex-shrink: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  letter-spacing: 0.2px;
+
+  .user & {
+    color: #667781;
+  }
+
+  .bot & {
+    color: rgba(255, 255, 255, 0.9);
+  }
+}
+

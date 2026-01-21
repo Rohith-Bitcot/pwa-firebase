@@ -1,0 +1,70 @@
+/* Import Satoshi font */
+@import "tailwindcss";
+@import url("https://api.fontshare.com/v2/css?f[]=satoshi@900,700,500,400,300&display=swap");
+
+html {
+  /* White colors */
+  --white-color: #ffffff;
+  /* Black color */
+  --black-color: #000000;
+  /* Primary color */
+  --primary-color: #2030dc;
+  /* Secondary color */
+  --secondary-color: #00ace8;
+  /* Heading color */
+  --heading-color: #000000;
+  /* Text color */
+  --text-color: #666666;
+  --text-color-light: rgba(0, 0, 0, 0.8);
+  --text-secondary: #6b7280;
+  /* Border color */
+  --border-color: rgba(0, 0, 0, 0.09);
+  /* Background color */
+  --background-color: #ffffff;
+  --card-background-color: #ffffff;
+  --icon-background-color: rgba(32, 48, 220, 0.078);
+  --body-background: #f3f3f3;
+  --info-background: rgb(248, 249, 250);
+  --icon-color: #2030dc;
+  /* Success color */
+  --success: #1e9214;
+  /* Danger color */
+  --danger: #ee2d4c;
+  --icon-filter: none;
+  --location-icon-filter: brightness(0) saturate(100%) invert(70%) sepia(10%)
+    saturate(300%) hue-rotate(180deg);
+}
+
+@media (prefers-color-scheme: dark) {
+  html {
+    /* White colors */
+    --white-color: #000000;
+    /* Black color */
+    --black-color: #ffffff;
+    /* Primary color */
+    --primary-color: #2030dc;
+    /* Secondary color */
+    --secondary-color: #00ace8;
+    /* Heading color */
+    --heading-color: #ffffff;
+    /* Text color */
+    --text-color: rgba(241, 241, 241, 0.6);
+    --text-color-light: #fdfdfd;
+    --text-secondary: #9ca3af;
+    /* Border color */
+    --border-color: rgba(51, 51, 51, 1);
+    /* Background color */
+    --background-color: #010101;
+    --card-background-color: #212121;
+    --icon-background-color: rgba(0, 172, 232, 0.161);
+    --body-background: #3b3b3b;
+    --info-background: rgba(33, 33, 33, 0.761);
+    --icon-color: #00ace8;
+    /* Success color */
+    --success: #1e9214;
+    /* Danger color */
+    --danger: #ee2d4c;
+    --icon-filter: invert(1);
+    --location-icon-filter: brightness(0) invert(1);
+  }
+}

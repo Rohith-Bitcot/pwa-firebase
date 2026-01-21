@@ -1,0 +1,84 @@
+@use 'variables' as *;
+/**
+* Mixins for common styles
+*/
+@mixin fonts($font-type) {
+  @if $font-type == large-font {
+    font-family: var(--font-primary);
+    font-weight: $ft_semibold_600;
+    font-size: 16px;
+    line-height: 19.2px;
+  }
+  @else if $font-type == medium-font {
+    font-family: var(--font-primary);
+    font-weight: $ft_medium_500;
+    font-size: 14px;
+    line-height: 16.8px;
+  }
+  @else if $font-type == small-font {
+    font-family: var(--font-primary);
+    font-weight: $ft_regular_400;
+    font-size: 12px;
+    line-height: 14.4px;
+  }
+}
+
+/**
+* Mixin for flex
+*/
+@mixin flex {
+  display: -webkit-box;
+  display: -moz-box;
+  display: -ms-flexbox;
+  display: -webkit-flex;
+  display: flex;
+}
+
+/**
+* Mixin for center flex
+*/
+@mixin center-flex {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/**
+* Mixin for border radius
+*/
+@mixin border-radius($value) {
+  -webkit-border-radius: $value;
+  -moz-border-radius: $value;
+  border-radius: $value;
+}
+
+@mixin pwa-primary-btn{
+  @include fonts(large-font);
+  background-color: var(--secondary-color);
+  @include border-radius(14px);
+  color: #fff;
+  border: 1px solid var(--secondary-color);
+  outline: none;
+  min-width: 186px;
+  padding: 7.5px 0;
+}
+
+/**
+* Mixin for media
+*/
+$breakpoints: (
+  small: 480px,
+  medium: 768px,
+  large: 1024px
+);
+
+@mixin media($breakpoint) {
+  $size: map-get($breakpoints, $breakpoint);
+  @if $size {
+    @media (min-width: $size) {
+      @content;
+    }
+  } @else {
+    @warn "Breakpoint `#{$breakpoint}` is not defined in $breakpoints map.";
+  }
+}

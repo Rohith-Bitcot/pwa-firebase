@@ -1,0 +1,45 @@
+@use '@/styles/utils' as *;
+
+
+html, body {
+  margin: 0;
+  padding: 0;
+  padding-right: 0 !important;
+  font-family: var(--font-primary);
+  @include fonts(small-font);
+  color: var(--text-color);
+  background-color: var(--body-background);
+}
+
+h1, h2, h3, h4, h5, h6, p {
+  margin: 0;
+}
+
+.hide-in-mobile {
+  display: none !important;
+}
+
+.hide-in-desktop {
+  display: inherit !important;
+}
+
+@include media(medium) {
+  .hide-in-mobile {
+    display: inherit !important;
+  }
+
+  .hide-in-desktop {
+    display: none !important;
+  }
+}
+
+.hidden {
+  display: none !important;
+}
+.strok-icon{
+  svg{
+    path{
+        stroke: var(--icon-color) !important;
+      }
+  }
+}

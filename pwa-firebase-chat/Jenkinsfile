@@ -1,0 +1,91 @@
+pipeline {
+    agent any
+
+    environment {
+        // DockerHub parameters  
+        DOCKERHUB_USERNAME = "${params.DOCKERHUB_USERNAME}"
+        DOCKERHUB_PASSWORD = credentials('dev-bitcot-docker')
+        REPO_NAME          = "${params.REPO_NAME}"
+        IMAGE_TAG          = "${params.IMAGE_TAG ?: sh(script: 'git rev-parse --short=7 HEAD', returnStdout: true).trim()}"
+
+        // Derived variable
+        IMAGE_NAME = "${REPO_NAME}"
+
+        // Slack parameters
+        SLACK_CHANNEL_NAME = "${params.SLACK_CHANNEL_NAME}"
+        SLACK_TOKEN_ID     = "${params.SLACK_TOKEN_ID}"
+    }
+
+    stages {
+        stage('Pipeline Started') {
+            steps {
+                script {
+                    if (env.SLACK_CHANNEL_NAME?.trim()) {
+                        slackSend channel: env.SLACK_CHANNEL_NAME,
+                                  color: 'warning',
+                                  message: "Pipeline '${env.JOB_NAME}' build #${env.BUILD_NUMBER} has started.",
+                                  tokenCredentialId: env.SLACK_TOKEN_ID
+                    } else {
+                        echo 'Slack channel not configured; skipping start notification.'
+                    }
+                }
+            }
+        }
+
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Login to DockerHub') {
+            steps {
+                sh """
+                echo "${DOCKERHUB_PASSWORD}" | docker login -u "${DOCKERHUB_USERNAME}" --password-stdin
+                """
+            }
+        }
+
+        stage('Build Docker Image') {
+            steps {
+                sh """
+                docker build -t $IMAGE_NAME:$IMAGE_TAG -t $IMAGE_NAME:latest .
+                """
+            }
+        }
+
+        stage('Push Docker Image') {
+            steps {
+                sh """
+                docker push $IMAGE_NAME:$IMAGE_TAG
+                """
+            }
+        }
+    }
+
+    post {
+        always {
+            sh 'docker logout'
+        }
+        success {
+            script {
+                if (env.SLACK_CHANNEL_NAME?.trim()) {
+                    slackSend channel: env.SLACK_CHANNEL_NAME,
+                              color: 'good',
+                              message: "Pipeline '${env.JOB_NAME}' build #${env.BUILD_NUMBER} succeeded.",
+                              tokenCredentialId: env.SLACK_TOKEN_ID
+                }
+            }
+        }
+        failure {
+            script {
+                if (env.SLACK_CHANNEL_NAME?.trim()) {
+                    slackSend channel: env.SLACK_CHANNEL_NAME,
+                              color: 'danger',
+                              message: "Pipeline '${env.JOB_NAME}' build #${env.BUILD_NUMBER} failed. Logs: ${env.BUILD_URL}",
+                              tokenCredentialId: env.SLACK_TOKEN_ID
+                }
+            }
+        }
+    }
+}

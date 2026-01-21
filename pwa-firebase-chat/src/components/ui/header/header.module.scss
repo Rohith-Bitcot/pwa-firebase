@@ -1,0 +1,420 @@
+@use "@/styles/utils" as *;
+
+.pwaHeaderWrapper {
+  @include flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 21px 16px;
+  position: sticky;
+  top: 0;
+  z-index: 10000;
+  background-color: var(--background-color);
+  border-bottom: 1px solid var(--border-color);
+
+  .pwaHeaderBackBtn {
+    margin-right: auto;
+    display: inline-block;
+    padding-right: 10px;
+
+    svg {
+      path {
+        fill: var(--black-color);
+      }
+    }
+  }
+
+  h1 {
+    @include fonts(large-font);
+    color: var(--black-color);
+    margin-right: auto;
+  }
+
+  .statusIndicator {
+    &.online {
+      @include flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: $ft_medium_500;
+      padding: 3.5px 3px;
+      border: 1px solid #1e92142b;
+      background-color: #1e92141a;
+      color: var(--success);
+      @include border-radius(50px);
+      font-size: 11px;
+      line-height: 13.2px;
+      gap: 3px;
+
+      .statusDot {
+        width: 8px;
+        height: 8px;
+        @include border-radius(100%);
+        background-color: var(--success);
+      }
+    }
+
+    &.offline {
+      @include flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: $ft_medium_500;
+      padding: 3.5px 3px;
+      border: 1px solid #ee2d4c2b;
+      background-color: #ee2d4c1a;
+      color: var(--danger);
+      @include border-radius(50px);
+      font-size: 11px;
+      line-height: 13.2px;
+      gap: 3px;
+
+      .statusDot {
+        width: 8px;
+        height: 8px;
+        @include border-radius(100%);
+        background-color: var(--danger);
+      }
+    }
+  }
+
+  .headerRightActions {
+    @include flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+
+    .statusText {
+      display: flex;
+      align-items: center;
+
+      img {
+        transition: filter 0.3s ease;
+        filter: var(--icon-filter);
+      }
+    }
+  }
+
+  .logoutBtn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 6px;
+    @include flex;
+    align-items: center;
+    justify-content: center;
+    color: #ee2d4c;
+    transition: all 0.2s;
+    @include border-radius(50%);
+    flex-shrink: 0;
+
+    &:hover {
+      background-color: rgba(238, 45, 76, 0.1);
+    }
+
+    &:active {
+      transform: scale(0.9);
+    }
+
+    svg {
+      display: block;
+    }
+  }
+}
+
+// Health Information Header Styling
+.healthInfoHeaderWrapper {
+  @include flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 10000;
+  background: #00152c;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+
+  .backButton {
+    @include flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #00152c;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+  }
+
+  .healthInfoTitle {
+    @include fonts(large-font);
+    color: white;
+    font-weight: $ft_semibold_600;
+    margin: 0;
+    font-size: 20px;
+    line-height: 24px;
+    flex: 1;
+  }
+}
+
+// Portal Home Header Styling
+.portalHeaderWrapper {
+  @include flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 10px 16px 10px;
+  position: sticky;
+  top: 0;
+  // z-index: 10000;
+  background-color: var(--background-color);
+
+  .userInfo {
+    @include flex;
+    align-items: center;
+    gap: 12px;
+
+    .userAvatar {
+      position: relative;
+      width: 40px;
+      height: 40px;
+
+      .avatarImage {
+        object-fit: cover;
+        height: 100%;
+        width: 100%;
+      }
+    }
+
+    .userDetails {
+      @include flex;
+      flex-direction: column;
+      gap: 4px;
+
+      .userName {
+        @include fonts(large-font);
+        color: var(--black-color);
+        font-weight: $ft_semibold_600;
+        margin: 0;
+        font-size: 18px;
+        line-height: 22px;
+      }
+
+      .userLocation {
+        @include flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 12px;
+        line-height: 16px;
+        font-weight: 400px;
+
+        img {
+          transition: filter 0.3s ease;
+          filter: var(--location-icon-filter);
+        }
+
+        span {
+          color: var(--text-secondary);
+        }
+      }
+    }
+  }
+
+  .notificationWrapper {
+    position: relative;
+
+    .notificationBtn {
+      position: relative;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      @include flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.2s;
+
+      &:hover {
+        opacity: 0.8;
+      }
+
+      &:active {
+        transform: scale(0.95);
+      }
+
+      svg {
+        display: block;
+      }
+
+      img {
+        display: block;
+      }
+
+      .notificationBadge {
+        position: absolute;
+        top: -4px;
+        left: -4px;
+        background-color: #10b981;
+        color: white;
+        @include border-radius(50%);
+        min-width: 18px;
+        height: 18px;
+        @include flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        font-weight: $ft_bold_700;
+        padding: 0;
+        line-height: 1;
+        border: 2px solid white;
+      }
+    }
+  }
+
+  .logoutBtn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    @include flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    transition: all 0.2s;
+    @include border-radius(50%);
+    flex-shrink: 0;
+
+    &:hover {
+      background-color: rgba(238, 45, 76, 0.1);
+    }
+
+    &:active {
+      transform: scale(0.9);
+    }
+
+    svg {
+      display: block;
+    }
+  }
+}
+
+// Chat Header Styling
+.chatHeaderWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 30px 16px;
+  position: fixed;
+  top: 0;
+  z-index: 26;
+  background-color: var(--background-color);
+  border-bottom: 1px solid var(--border-color);
+  gap: 12px;
+  height: 40px;
+  left: 0;
+  right: 0;
+  max-width: 390px;
+  margin: 0 auto;
+  box-sizing: border-box;
+
+  .chatBackButton {
+    @include flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: opacity 0.2s;
+
+    &:hover {
+      opacity: 0.7;
+    }
+
+    &:active {
+      transform: scale(0.95);
+    }
+  }
+
+  .chatDoctorInfo {
+    @include flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    min-width: 0;
+
+    .chatDoctorAvatar {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      @include border-radius(50%);
+      overflow: hidden;
+
+      img {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+      }
+    }
+
+    .chatDoctorDetails {
+      @include flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+      flex: 1;
+
+      .chatDoctorName {
+        @include fonts(medium-font);
+        color: var(--black-color);
+        font-weight: $ft_semibold_600;
+        margin: 0;
+        font-size: 16px;
+        line-height: 20px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .chatDoctorStatus {
+        font-size: 13px;
+        line-height: 16px;
+        font-weight: $ft_regular_400;
+
+        &.chatStatusOnline {
+          color: #10b981;
+        }
+
+        &.chatStatusOffline {
+          color: #6b7280;
+        }
+      }
+    }
+  }
+
+  .chatActionButtons {
+    @include flex;
+    align-items: center;
+    flex-shrink: 0;
+
+    .chatCallButton,
+    .chatVideoButton {
+      @include flex;
+      align-items: center;
+      justify-content: center;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+      @include border-radius(50%);
+      transition: all 0.2s;
+      color: var(--black-color);
+
+      svg {
+        display: block;
+        width: 24px;
+        height: 24px;
+      }
+
+      &:hover {
+        background-color: rgba(0, 0, 0, 0.05);
+      }
+
+      &:active {
+        transform: scale(0.95);
+        background-color: rgba(0, 0, 0, 0.1);
+      }
+    }
+  }
+}

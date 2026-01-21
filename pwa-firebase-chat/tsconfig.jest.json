@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "jsx": "react",
+    "noEmit": false,
+    "module": "commonjs"
+  },
+  "include": ["src/**/*", "tests/**/*"],
+  "exclude": ["node_modules", ".next"]
+}

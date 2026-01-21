@@ -1,0 +1,31 @@
+@use '@/styles/utils' as *;
+
+.pwaMainWrapper {
+    width: 100%;
+    max-width: 390px;
+    overflow: hidden;
+    background-color: #FFFFFF;
+    margin: 0 auto;
+    
+    &.darkBg {
+        background-color: #00152C;
+    }
+    
+    @media (min-width: 576px) {
+        max-width: 390px;
+        margin: 0 auto;
+    }
+    
+    @media (min-width: 768px) {
+        max-width: 390px;
+    }
+    
+    
+    .pwaInnerWrapperPortal {
+        min-height: 100vh;
+        
+        @media (min-width: 768px) {
+            padding: 17px;
+        }
+    }
+}
